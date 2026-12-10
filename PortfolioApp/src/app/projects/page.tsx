@@ -5,7 +5,7 @@ import { createMetadata } from "@/lib/metadata";
 export const metadata: Metadata = createMetadata({
   locale: "tr",
   title: "Projeler",
-  description: "Hasan Kaşıkcı'nın AI, Web3, web, müşteri ve akademik projeleri.",
+  description: "Hasan Kaşıkcı'nın hackathon, müşteri ve ders projeleri.",
   path: "/projects"
 });
 

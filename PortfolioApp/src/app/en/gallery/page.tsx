@@ -5,7 +5,7 @@ import { createMetadata } from "@/lib/metadata";
 export const metadata: Metadata = createMetadata({
   locale: "en",
   title: "Gallery",
-  description: "Hackathon and event photos from Hasan Kasikci's build archive.",
+  description: "Photos from the hackathons and events Hasan Kaşıkcı has attended.",
   path: "/gallery"
 });
 

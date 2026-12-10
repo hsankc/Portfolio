@@ -3,12 +3,12 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Hasan Kaşıkcı | Portfolio",
+    default: "Hasan Kaşıkcı",
     template: "%s | Hasan Kaşıkcı"
   },
   description:
-    "Hasan Kaşıkcı'nın software, AI/Web3, UAV ve community leadership odaklı kişisel portfolio sitesi.",
-  applicationName: "Hasan Kaşıkcı Portfolio",
+    "ÇOMÜ Bilgisayar Mühendisliği öğrencisi Hasan Kaşıkcı'nın projeleri, hackathonları, ödülleri ve sertifikaları.",
+  applicationName: "Hasan Kaşıkcı",
   authors: [{ name: "Hasan Kaşıkcı" }]
 };
 

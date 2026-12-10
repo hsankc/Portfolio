@@ -3,6 +3,7 @@ import { CalendarDays, MapPin } from "lucide-react";
 import type { Locale } from "@/types/content";
 import { dictionary } from "@/lib/i18n";
 import { galleryItems, text } from "@/lib/content";
+import { formatDate } from "@/lib/dates";
 import { AppShell } from "@/components/app-shell";
 import { PageHeader } from "@/components/page-header";
 import { Reveal } from "@/components/reveal";
@@ -21,12 +22,7 @@ export function GalleryPage({ locale }: { locale: Locale }) {
   return (
     <AppShell locale={locale}>
       <main>
-        <PageHeader
-          locale={locale}
-          eyebrow={locale === "tr" ? "Saha Notları" : "Field Notes"}
-          title={copy.pages.galleryTitle}
-          lead={copy.pages.galleryLead}
-        />
+        <PageHeader title={copy.pages.galleryTitle} lead={copy.pages.galleryLead} />
 
         <section className="mx-auto grid w-full max-w-7xl gap-5 px-5 pb-16 sm:grid-cols-2 sm:px-8 lg:grid-cols-3">
           {galleryItems.map((item, index) => (
@@ -61,11 +57,11 @@ export function GalleryPage({ locale }: { locale: Locale }) {
                   <div className="flex flex-wrap gap-3 text-sm font-semibold text-slate-600 dark:text-slate-300">
                     <span className="inline-flex items-center gap-1.5">
                       <CalendarDays className="h-4 w-4" />
-                      {item.date}
+                      {formatDate(item.date, locale)}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <MapPin className="h-4 w-4" />
-                      {item.location}
+                      {text(item.location, locale)}
                     </span>
                   </div>
                 </div>

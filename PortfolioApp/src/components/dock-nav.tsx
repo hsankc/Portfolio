@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { Award, FolderKanban, Home, IdCard, Images, Mail, Newspaper, Sparkles, Trophy } from "lucide-react";
+import { Award, FolderKanban, Home, IdCard, Images, Mail, Trophy } from "lucide-react";
 import type { Locale } from "@/types/content";
 import { dictionary, routeFor } from "@/lib/i18n";
 
@@ -18,7 +18,6 @@ const icons = {
   cards: IdCard,
   gallery: Images,
   proof: Award,
-  writing: Newspaper,
   contact: Mail
 };
 
@@ -32,17 +31,12 @@ export function DockNav({ locale }: DockNavProps) {
     { key: "cards", href: routeFor(locale, "/cards") },
     { key: "gallery", href: routeFor(locale, "/gallery") },
     { key: "proof", href: routeFor(locale, "/proof") },
-    { key: "writing", href: routeFor(locale, "/writing") },
     { key: "contact", href: routeFor(locale, "/contact") }
   ] as const;
 
   return (
     <div className="fixed inset-x-0 z-50 flex justify-center px-4" style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom))' }}>
       <nav className="flex max-w-[calc(100vw-2rem)] items-center gap-1 overflow-x-auto rounded-full border border-slate-200 bg-white/86 p-1.5 shadow-soft backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/84">
-        <div className="hidden items-center gap-1 px-2 text-xs font-semibold text-slate-500 sm:flex dark:text-slate-400">
-          <Sparkles className="h-4 w-4 text-amber" />
-          HK
-        </div>
         {navItems.map((item) => {
           const Icon = icons[item.key];
           const active = item.href === "/" ? pathname === "/" || pathname === "/en" : pathname?.startsWith(item.href);

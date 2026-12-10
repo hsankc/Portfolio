@@ -1,24 +1,23 @@
-import type { ProjectStatus } from "@/types/content";
+import type { Locale, ProjectStatus } from "@/types/content";
 
-const statusStyles: Record<ProjectStatus, string> = {
-  Featured: "border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-400/20 dark:bg-blue-400/10 dark:text-blue-200",
-  Live: "border-teal-200 bg-teal-50 text-teal-700 dark:border-teal-400/20 dark:bg-teal-400/10 dark:text-teal-200",
-  Awarded: "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-200",
-  "Hackathon Build":
-    "border-cyan-200 bg-cyan-50 text-cyan-800 dark:border-cyan-400/20 dark:bg-cyan-400/10 dark:text-cyan-200",
-  "Client Work":
-    "border-coral/20 bg-coral/10 text-coral dark:border-coral/30 dark:bg-coral/10 dark:text-red-200",
-  MVP: "border-slate-200 bg-slate-50 text-slate-700 dark:border-white/10 dark:bg-white/10 dark:text-slate-200",
-  WIP: "border-slate-200 bg-slate-50 text-slate-700 dark:border-white/10 dark:bg-white/10 dark:text-slate-200",
-  Academic: "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-200",
-  "Team Project": "border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-400/20 dark:bg-blue-400/10 dark:text-blue-200",
-  Competition: "border-coral/20 bg-coral/10 text-coral dark:border-coral/30 dark:bg-coral/10 dark:text-red-200"
+const labels: Record<ProjectStatus, { tr: string; en: string }> = {
+  live: { tr: "Yayında", en: "Live" },
+  team: { tr: "Ekip projesi", en: "Team project" },
+  client: { tr: "Müşteri işi", en: "Client work" },
+  academic: { tr: "Ders projesi", en: "Course project" },
+  pending: { tr: "Sonuç bekleniyor", en: "Result pending" }
 };
 
-export function StatusPill({ status }: { status: ProjectStatus }) {
+const neutral = "border-slate-200 bg-slate-50 text-slate-700 dark:border-white/10 dark:bg-white/10 dark:text-slate-200";
+
+export function StatusPill({ status, locale }: { status: ProjectStatus; locale: Locale }) {
+  return <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-bold ${neutral}`}>{labels[status][locale]}</span>;
+}
+
+export function AwardPill({ label }: { label: string }) {
   return (
-    <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-bold ${statusStyles[status]}`}>
-      {status}
+    <span className="inline-flex rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-800 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-200">
+      {label}
     </span>
   );
 }

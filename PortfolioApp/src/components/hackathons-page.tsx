@@ -4,6 +4,7 @@ import { ArrowUpRight, MapPin } from "lucide-react";
 import type { Locale } from "@/types/content";
 import { dictionary, routeFor } from "@/lib/i18n";
 import { getGalleryItems, hackathons, text } from "@/lib/content";
+import { formatDate } from "@/lib/dates";
 import { AppShell } from "@/components/app-shell";
 import { PageHeader } from "@/components/page-header";
 import { Reveal } from "@/components/reveal";
@@ -36,7 +37,7 @@ export function HackathonsPage({ locale }: { locale: Locale }) {
   return (
     <AppShell locale={locale}>
       <main>
-        <PageHeader locale={locale} eyebrow="Timeline" title={copy.pages.hackathonsTitle} lead={copy.pages.hackathonsLead} />
+        <PageHeader title={copy.pages.hackathonsTitle} lead={copy.pages.hackathonsLead} />
         <section className="mx-auto w-full max-w-6xl px-5 pb-16 sm:px-8">
           <div className="relative border-l border-slate-200 pl-6 dark:border-white/10">
             {hackathons.map((event, index) => {
@@ -48,22 +49,31 @@ export function HackathonsPage({ locale }: { locale: Locale }) {
 
               return (
                 <Reveal key={`${event.title}-${event.project}`} delay={index * 0.04}>
-                  <article className="relative mb-6 rounded-lg border border-slate-200 bg-white/82 p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-glow dark:border-white/10 dark:bg-slate-950/70">
+                  <article className="relative mb-6 rounded-lg border border-slate-200 bg-white/82 p-5 shadow-sm dark:border-white/10 dark:bg-slate-950/70">
                     <span className="absolute -left-[33px] top-6 h-4 w-4 rounded-full border-4 border-white bg-blue-600 dark:border-slate-950 dark:bg-cyan-300" />
                     <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(240px,320px)] lg:items-stretch">
                       <div>
                         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                           <div>
-                            <p className="text-sm font-black text-blue-600 dark:text-cyan-200">{event.date}</p>
-                            <h2 className="mt-1 text-2xl font-black text-slate-950 dark:text-white">{event.title}</h2>
-                            <p className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-slate-500 dark:text-slate-400">
-                              <MapPin className="h-4 w-4" />
-                              {event.location}
+                            <p className="text-sm font-black text-blue-600 dark:text-cyan-200">
+                              {formatDate(event.date, locale)}
+                              {event.kind === "competition" ? (
+                                <span className="ml-2 rounded-full border border-slate-200 px-2 py-0.5 text-[11px] font-bold text-slate-500 dark:border-white/10 dark:text-slate-400">
+                                  {locale === "tr" ? "Yarışma" : "Competition"}
+                                </span>
+                              ) : null}
                             </p>
+                            <h2 className="mt-1 text-2xl font-black text-slate-950 dark:text-white">{event.title}</h2>
+                            {event.location ? (
+                              <p className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-slate-500 dark:text-slate-400">
+                                <MapPin className="h-4 w-4" />
+                                {text(event.location, locale)}
+                              </p>
+                            ) : null}
                           </div>
                           {event.outcome ? (
                             <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-black text-amber-800 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-200">
-                              {event.outcome}
+                              {text(event.outcome, locale)}
                             </span>
                           ) : null}
                         </div>
@@ -74,7 +84,7 @@ export function HackathonsPage({ locale }: { locale: Locale }) {
                             href={routeFor(locale, `/projects/${event.projectSlug}`)}
                             className="mt-5 inline-flex items-center gap-2 text-sm font-black text-blue-600 hover:text-blue-800 dark:text-cyan-200 dark:hover:text-white"
                           >
-                            {dictionary[locale].actions.details}
+                            {locale === "tr" ? "Proje sayfası" : "Project page"}
                             <ArrowUpRight className="h-4 w-4" />
                           </Link>
                         ) : null}
@@ -95,7 +105,7 @@ export function HackathonsPage({ locale }: { locale: Locale }) {
                           />
                           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/82 to-transparent p-3 text-white">
                             <p className="text-xs font-black">{text(primaryPhoto.title, locale)}</p>
-                            <p className="text-[11px] font-semibold text-white/75">{primaryPhoto.location}</p>
+                            <p className="text-[11px] font-semibold text-white/75">{text(primaryPhoto.location, locale)}</p>
                           </div>
                           {secondaryPhoto ? (
                             <div

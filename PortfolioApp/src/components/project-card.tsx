@@ -1,9 +1,10 @@
 import { ArrowUpRight, Github } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import type { Locale, Project } from "@/types/content";
 import { dictionary, routeFor } from "@/lib/i18n";
 import { text } from "@/lib/content";
-import { StatusPill } from "@/components/status-pill";
+import { AwardPill, StatusPill } from "@/components/status-pill";
 
 const accentStyles = {
   blue: "from-blue/18 to-transparent border-blue/25",
@@ -21,21 +22,46 @@ type ProjectCardProps = {
 
 export function ProjectCard({ project, locale, compact = false }: ProjectCardProps) {
   const copy = dictionary[locale];
+  const hasPills = Boolean(project.award) || project.status.length > 0;
 
   return (
     <article
-      className={`group relative overflow-hidden rounded-lg border bg-white/84 p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-glow dark:bg-slate-950/70 ${accentStyles[project.accent]}`}
+      className={`group relative flex h-full flex-col overflow-hidden rounded-lg border bg-white/84 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-glow dark:bg-slate-950/70 ${accentStyles[project.accent]}`}
     >
-      <div className={`absolute inset-x-0 top-0 h-28 bg-gradient-to-b ${accentStyles[project.accent]} opacity-80`} />
-      <div className="relative">
-        <div className="mb-4 flex flex-wrap gap-2">
-          {project.status.slice(0, compact ? 2 : 4).map((status) => (
-            <StatusPill key={status} status={status} />
-          ))}
-        </div>
-        <p className="text-sm font-bold text-slate-500 dark:text-slate-400">{project.category}</p>
+      <Link
+        href={routeFor(locale, `/projects/${project.slug}`)}
+        tabIndex={-1}
+        aria-hidden="true"
+        className={`relative block aspect-[16/10] w-full overflow-hidden border-b border-slate-200 bg-gradient-to-b dark:border-white/10 ${accentStyles[project.accent]}`}
+      >
+        {project.cover ? (
+          <Image
+            src={project.cover}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+            className="object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+          />
+        ) : (
+          <span className="absolute inset-0 grid place-items-center px-6 text-center text-3xl font-black text-slate-900/70 dark:text-white/70">
+            {project.title}
+          </span>
+        )}
+      </Link>
+      <div className="relative flex flex-1 flex-col p-5">
+        {hasPills ? (
+          <div className="mb-4 flex flex-wrap gap-2">
+            {project.award ? <AwardPill label={text(project.award, locale)} /> : null}
+            {project.status.slice(0, compact ? 2 : 3).map((status) => (
+              <StatusPill key={status} status={status} locale={locale} />
+            ))}
+          </div>
+        ) : null}
+        <p className="text-sm font-bold text-slate-500 dark:text-slate-400">
+          {text(project.category, locale)} · {project.date.start.slice(0, 4)}
+        </p>
         <h2 className="mt-2 text-2xl font-black text-slate-950 dark:text-white">{project.title}</h2>
-        <p className="mt-3 min-h-20 text-sm leading-7 text-slate-600 dark:text-slate-300">{text(project.summary, locale)}</p>
+        <p className={`mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300 ${compact ? "line-clamp-4" : ""}`}>{text(project.summary, locale)}</p>
         <div className="mt-5 flex flex-wrap gap-2">
           {project.techStack.slice(0, compact ? 3 : 5).map((tech) => (
             <span
@@ -46,7 +72,7 @@ export function ProjectCard({ project, locale, compact = false }: ProjectCardPro
             </span>
           ))}
         </div>
-        <div className="mt-6 flex flex-wrap items-center gap-3">
+        <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
           <Link
             href={routeFor(locale, `/projects/${project.slug}`)}
             className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-4 py-2 text-sm font-bold text-white transition hover:bg-blue-600 dark:bg-white dark:text-slate-950 dark:hover:bg-cyan-200"
@@ -61,7 +87,7 @@ export function ProjectCard({ project, locale, compact = false }: ProjectCardPro
               rel="noreferrer"
               className="inline-flex items-center gap-2 text-sm font-bold text-teal-700 hover:text-teal-900 dark:text-teal-200 dark:hover:text-white"
             >
-              {copy.actions.viewLive}
+              {project.liveLabel ? text(project.liveLabel, locale) : copy.actions.viewLive}
               <ArrowUpRight className="h-4 w-4" />
             </a>
           ) : null}
@@ -75,11 +101,6 @@ export function ProjectCard({ project, locale, compact = false }: ProjectCardPro
               <Github className="h-4 w-4" />
               {copy.actions.source}
             </a>
-          ) : null}
-          {project.versions?.length ? (
-            <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-black text-blue-700 dark:border-cyan-300/20 dark:bg-cyan-300/10 dark:text-cyan-200">
-              v1 + v2
-            </span>
           ) : null}
         </div>
       </div>

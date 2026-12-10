@@ -4,8 +4,8 @@ import { createMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createMetadata({
   locale: "en",
-  title: "Hackathon Timeline",
-  description: "Monad Blitz, Frontier, Sui, and BTK AI hackathon projects.",
+  title: "Hackathons and competitions",
+  description: "Hackathons and competitions Hasan Kaşıkcı has entered: Monad Blitz, Stellar, Solana, Sui, BTK Akademi, TEKNOFEST and TSAA.",
   path: "/hackathons"
 });
 

@@ -1,9 +1,10 @@
 "use client";
 
-import { AtSign, Github, Instagram, Linkedin, Mail, Send } from "lucide-react";
+import Link from "next/link";
+import { AtSign, Download, FileText, Github, Instagram, Linkedin, Mail, Send } from "lucide-react";
 import type { Locale } from "@/types/content";
-import { dictionary } from "@/lib/i18n";
-import { site } from "@/lib/content";
+import { dictionary, routeFor } from "@/lib/i18n";
+import { cv, site } from "@/lib/content";
 import { AppShell } from "@/components/app-shell";
 import { PageHeader } from "@/components/page-header";
 import { Reveal } from "@/components/reveal";
@@ -36,9 +37,36 @@ export function ContactPage({ locale }: { locale: Locale }) {
   return (
     <AppShell locale={locale}>
       <main>
-        <PageHeader locale={locale} eyebrow="Contact" title={copy.pages.contactTitle} lead={copy.pages.contactLead} />
+        <PageHeader title={copy.pages.contactTitle} lead={copy.pages.contactLead} />
         <section className="mx-auto grid w-full max-w-7xl gap-8 px-5 pb-32 sm:px-8 lg:grid-cols-[0.8fr_1.2fr]">
           <Reveal>
+            <div className="mb-3 rounded-lg border border-slate-200 bg-white/82 p-4 shadow-sm dark:border-white/10 dark:bg-slate-950/70">
+              <div className="flex items-center gap-4">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-slate-100 text-slate-900 dark:bg-white/10 dark:text-white">
+                  <FileText className="h-5 w-5" />
+                </span>
+                <div>
+                  <p className="font-black text-slate-900 dark:text-white">CV</p>
+                  <p className="text-xs font-bold text-slate-500 dark:text-slate-400">{locale === "tr" ? "Aralık 2026 · Türkçe ve İngilizce" : "December 2026 · Turkish and English"}</p>
+                </div>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <a
+                  href={cv.pdf[locale]}
+                  download={locale === "tr" ? "Hasan-Kasikci-CV.pdf" : "Hasan-Kasikci-CV-EN.pdf"}
+                  className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-4 py-2 text-sm font-black text-white transition hover:bg-blue-600 dark:bg-white dark:text-slate-950 dark:hover:bg-cyan-200"
+                >
+                  <Download className="h-4 w-4" />
+                  {copy.actions.downloadCv}
+                </a>
+                <Link
+                  href={routeFor(locale, "/cv")}
+                  className="inline-flex items-center gap-2 rounded-full border border-slate-200 px-4 py-2 text-sm font-black text-slate-800 transition hover:border-blue-300 hover:text-blue-600 dark:border-white/10 dark:text-slate-100 dark:hover:border-cyan-300 dark:hover:text-cyan-200"
+                >
+                  {copy.actions.viewCv}
+                </Link>
+              </div>
+            </div>
             <div className="grid gap-3">
               {contactLinks.map((item) => {
                 const Icon = item.icon;

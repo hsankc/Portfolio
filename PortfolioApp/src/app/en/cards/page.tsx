@@ -4,8 +4,8 @@ import { createMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createMetadata({
   locale: "en",
-  title: "My Cards",
-  description: "Hasan Kaşıkcı's collection of event badges and passes.",
+  title: "Event badges",
+  description: "Badges from the hackathons and events Hasan Kaşıkcı has attended.",
   path: "/cards"
 });
 

@@ -9,14 +9,15 @@ type MetadataInput = {
   path?: string;
   locale: Locale;
   noIndex?: boolean;
+  absoluteTitle?: boolean;
 };
 
-export function createMetadata({ title, description, path = "/", locale, noIndex = false }: MetadataInput): Metadata {
+export function createMetadata({ title, description, path = "/", locale, noIndex = false, absoluteTitle = false }: MetadataInput): Metadata {
   const canonicalPath = routeFor(locale, path);
   const canonical = `${site.domain}${canonicalPath}`;
 
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     metadataBase: new URL(site.domain),
     alternates: {
@@ -30,7 +31,7 @@ export function createMetadata({ title, description, path = "/", locale, noIndex
       title,
       description,
       url: canonical,
-      siteName: "Hasan Kaşıkcı Portfolio",
+      siteName: "Hasan Kaşıkcı",
       locale: locale === "tr" ? "tr_TR" : "en_US",
       type: "website"
     },

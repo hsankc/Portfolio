@@ -25,56 +25,53 @@ export const dictionary = {
       cards: "Kartlar",
       gallery: "Galeri",
       proof: "Sertifikalar",
-      writing: "Yazılar",
       contact: "İletişim"
     },
     actions: {
-      viewProjects: "Projeleri Gör",
-      contact: "İletişime Geç",
-      viewLive: "Canlı",
-      source: "Kaynak",
-      details: "Detaylar",
-      backProjects: "Projelere Dön",
+      viewProjects: "Projeler",
+      contact: "İletişim",
+      viewLive: "Siteye git",
+      source: "GitHub",
+      details: "Detay",
+      backProjects: "Tüm projeler",
+      seeAll: "Hepsi",
+      downloadCv: "CV indir",
+      viewCv: "Sayfada gör",
       switchLanguage: "English",
       theme: "Tema"
     },
     home: {
-      eyebrow: "Software + AI/Web3 + UAV Leadership",
       title: "Hasan Kaşıkcı",
       subtitle:
-        "ÇOMÜ'de Bilgisayar Mühendisliği 3. sınıf öğrencisi. Çanakkale Teknopark ön kuluçkasında motosikletler için akıllı gidon kontrolcüsü olan donanım girişimi InterKey'i geliştiriyor ve ilion7.web dijital stüdyosu ile modern çözümler üretiyor. Web3, yapay zeka ve modern web (Next.js) teknolojileriyle uçtan uca projeler inşa eden; aynı zamanda ÇOMÜ Havacılık Kulübü'ne başkanlık yapan tutkulu bir 'builder'.",
-      proofLine:
-        "Canlı ürünler, ödüllü hackathon projeleri, kulüp liderliği ve sertifikalarla desteklenen seçili işler.",
-      featured: "Öne Çıkan İşler",
-      hackathonStrip: "Hackathon Rotası",
-      leadership: "Liderlik Kanıtları Koleksiyonu",
-      skillsTitle: "Teknolojik Yetkinlikler",
-      venturesTitle: "Girişimler & Oluşumlar",
-      interkeyDesc: "Motosikletler için akıllı gidon kontrolcüsü geliştiren, Çanakkale Teknopark ön kuluçkasındaki donanım girişimi.",
-      ilionDesc: "Modern web siteleri, dijital vitrinler ve hızlı ürün arayüzleri üreten kişisel dijital stüdyo."
+        "ÇOMÜ'de Bilgisayar Mühendisliği 4. sınıf öğrencisiyim. Motosikletler için akıllı gidon kontrolcüsü geliştirdiğimiz InterKey'in kurucusuyum, ilion7.web ile işletmelere web sitesi yapıyorum. Aralık 2025'ten beri 13 hackathona katıldım, ikisinde 2. oldum. Stellar'ın Türkiye elçisiyim. Ekim 2024 – Temmuz 2026 arasında ÇOMÜ Havacılık Kulübü'nün başkanıydım.",
+      profileLine: "Bilgisayar Mühendisliği, 4. sınıf · ÇOMÜ",
+      featured: "Öne çıkan projeler",
+      awards: "Ödüller",
+      hackathons: "Hackathonlar ve yarışmalar",
+      roles: "Deneyim",
+      club: "ÇOMÜ Havacılık Kulübü",
+      clubRole: "Başkan, Ekim 2024 – Temmuz 2026. Öncesinde 2023-2024'te yönetim kurulu üyesi.",
+      clubText:
+        "Başkanlığım sırasında İHA-1 ticari pilot eğitimleri, TUSAŞ ve hava radar komutanlığı gezileri, söyleşiler ve şenlik standları düzenledik. Kulüp 2025-2026'da ÇOMÜ'nün Yılın En İyi Teknoloji Kulübü seçildi, iWOAW Pink Paper Plane Challenge'da en büyük sanat eseriyle dünya 1.si oldu.",
+      clubStats: { members: "üye", docs: "teşekkür belgesi", awards: "ödül", terms: "dönem başkanlık" },
+      clubLink: "Teşekkür belgeleri",
+      clubSite: "Kulübün sitesi",
+      skills: "Kullandığım teknolojiler",
+      contactStrip: "Staj, iş birliği ya da proje için e-posta veya LinkedIn'den yazabilirsin."
     },
     pages: {
-      projectsTitle: "Tüm Projeler",
-      projectsLead:
-        "AI, Web3, müşteri işleri, akademik projeler ve canlı ürünler tek yerde. Öne çıkanlar ilk sırada; diğerleri teknik derinliği tamamlıyor.",
-      hackathonsTitle: "Hackathon Timeline",
-      hackathonsLead:
-        "Monad, Sui, Frontier ve BTK AI tarafındaki üretim çizgisi. Her etkinlik bir proje, bir rol ve bir öğrenme izi bırakıyor.",
-      cardsTitle: "Kartlarım",
-      cardsLead:
-        "Katıldığım etkinliklerden kalan yaka kartları, rozetler ve program kartları. Hepsi askıya asılmış gibi, hatıra duvarında sergileniyor.",
+      projectsTitle: "Projeler",
+      projectsLead: "Hackathonlarda, derslerde ve müşteriler için yaptığım işler. En yeniler ve dereceli olanlar üstte.",
+      hackathonsTitle: "Hackathonlar ve yarışmalar",
+      hackathonsLead: "Aralık 2025'ten beri katıldığım hackathonlar ve yarışmalar, en yeniden eskiye.",
+      cardsTitle: "Yaka kartları",
+      cardsLead: "Katıldığım etkinliklerden kalan yaka kartları. Büyük görmek için karta tıkla.",
       galleryTitle: "Galeri",
-      galleryLead:
-        "Hackathonlar, etkinlikler ve sahadan kalan görsel notlar. Fotoğraflar web için küçültülmüş kopyalarla hızlı yüklenecek şekilde yayınlanıyor.",
+      galleryLead: "Hackathon ve etkinliklerden fotoğraflar.",
       proofTitle: "Sertifikalar",
-      proofLead:
-        "Sertifika ve katılım belgeleri doğrudan PDF/JPG dosyalarıyla yayınlanır; her belge karttan açılabilir.",
-      writingTitle: "Yazılar",
-      writingLead:
-        "Yakında teknik notlar, hackathon günlükleri ve proje postmortemleri burada yayınlanacak. Alan hazır, içerik düzenli eklenecek.",
+      proofLead: "Sertifikalarım ve ÇOMÜ Havacılık Kulübü'nden aldığım teşekkür belgeleri.",
       contactTitle: "İletişim",
-      contactLead:
-        "Staj, iş birliği, hackathon, kulüp/etkinlik ya da ürün fikri için kısa bir mesaj yeterli."
+      contactLead: "Staj, iş birliği ya da proje için yazabilirsin."
     }
   },
   en: {
@@ -82,59 +79,56 @@ export const dictionary = {
       home: "Home",
       projects: "Projects",
       hackathons: "Hackathons",
-      cards: "Cards",
+      cards: "Badges",
       gallery: "Gallery",
       proof: "Certificates",
-      writing: "Writing",
       contact: "Contact"
     },
     actions: {
-      viewProjects: "View Projects",
+      viewProjects: "Projects",
       contact: "Contact",
-      viewLive: "Live",
-      source: "Source",
+      viewLive: "Visit site",
+      source: "GitHub",
       details: "Details",
-      backProjects: "Back to Projects",
+      backProjects: "All projects",
+      seeAll: "See all",
+      downloadCv: "Download CV",
+      viewCv: "View online",
       switchLanguage: "Türkçe",
       theme: "Theme"
     },
     home: {
-      eyebrow: "Software + AI/Web3 + UAV Leadership",
       title: "Hasan Kaşıkcı",
       subtitle:
-        "Third-year Computer Engineering student at ÇOMÜ. Building InterKey, a Çanakkale Teknopark pre-incubation hardware venture for smart motorcycle handlebar control, while shipping modern solutions through the ilion7.web digital studio. A passionate builder creating end-to-end projects with Web3, AI, and modern web technologies like Next.js, while also leading the ÇOMÜ Aviation Club.",
-      proofLine:
-        "Selected work backed by live products, award-winning hackathon builds, community leadership, and certificates.",
-      featured: "Featured Work",
-      hackathonStrip: "Hackathon Route",
-      leadership: "Leadership Proof Collection",
-      skillsTitle: "Tech Stack & Skills",
-      venturesTitle: "Startups & Ventures",
-      interkeyDesc: "A hardware venture in Çanakkale Teknopark pre-incubation building a smart motorcycle handlebar controller.",
-      ilionDesc: "A personal digital studio shipping modern websites, digital showcases, and fast product interfaces."
+        "I'm a fourth-year Computer Engineering student at ÇOMÜ. I founded InterKey, where we are building a smart handlebar controller for motorcycles, and I build websites for businesses through ilion7.web. Since December 2025 I've entered 13 hackathons and placed 2nd in two of them. I'm a Stellar Ambassador for Türkiye, and from October 2024 to July 2026 I was president of the ÇOMÜ Aviation Club.",
+      profileLine: "Computer Engineering, 4th year · ÇOMÜ",
+      featured: "Featured projects",
+      awards: "Awards",
+      hackathons: "Hackathons and competitions",
+      roles: "Experience",
+      club: "ÇOMÜ Aviation Club",
+      clubRole: "President, October 2024 – July 2026. Board member in 2023-2024 before that.",
+      clubText:
+        "While I was president we ran UAV-1 commercial pilot training, visits to TUSAŞ and an air radar command, talks and festival stands. In 2025-2026 the club was named ÇOMÜ's Best Technology Club of the Year and came 1st worldwide in the iWOAW Pink Paper Plane Challenge with the largest artwork.",
+      clubStats: { members: "members", docs: "thank-you certificates", awards: "awards", terms: "terms as president" },
+      clubLink: "Thank-you certificates",
+      clubSite: "Club website",
+      skills: "Tools I use",
+      contactStrip: "For internships, collaborations or projects, reach me by email or on LinkedIn."
     },
     pages: {
-      projectsTitle: "All Projects",
-      projectsLead:
-        "AI, Web3, client work, academic projects, and live products in one place. Featured work leads the page; the rest shows breadth.",
-      hackathonsTitle: "Hackathon Timeline",
-      hackathonsLead:
-        "A build trail across Monad, Sui, Frontier, and BTK AI. Every event leaves a project, a role, and a learning record.",
-      cardsTitle: "Cards",
-      cardsLead:
-        "Event badges, passes, and schedule cards collected along the way, displayed like a hanging memory wall.",
+      projectsTitle: "Projects",
+      projectsLead: "Work from hackathons, courses and clients. Recent and award-winning projects first.",
+      hackathonsTitle: "Hackathons and competitions",
+      hackathonsLead: "The hackathons and competitions I've entered since December 2025, newest first.",
+      cardsTitle: "Event badges",
+      cardsLead: "Badges from the events I've attended. Click a badge to see it larger.",
       galleryTitle: "Gallery",
-      galleryLead:
-        "Visual notes from hackathons, events, and build days. The photos are published as web-sized copies so the page stays fast.",
+      galleryLead: "Photos from hackathons and events.",
       proofTitle: "Certificates",
-      proofLead:
-        "Certificates and participation documents are published directly as PDF/JPG files; each document can be opened from its card.",
-      writingTitle: "Writing",
-      writingLead:
-        "Technical notes, hackathon logs, and project postmortems will live here. The space is ready for regular publishing.",
+      proofLead: "My certificates and the thank-you certificates from the ÇOMÜ Aviation Club.",
       contactTitle: "Contact",
-      contactLead:
-        "For internships, collaborations, hackathons, community events, or product ideas, a short message is enough."
+      contactLead: "Get in touch about an internship, a collaboration or a project."
     }
   }
 } as const;

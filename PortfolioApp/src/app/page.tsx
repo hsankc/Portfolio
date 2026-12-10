@@ -4,10 +4,11 @@ import { createMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createMetadata({
   locale: "tr",
-  title: "Hasan Kaşıkcı | Software, AI/Web3 ve UAV Leadership",
+  title: "Hasan Kaşıkcı",
   description:
-    "Hasan Kaşıkcı'nın projeleri, hackathon deneyimleri, sertifikaları ve ÇOMÜ Havacılık liderlik kanıtları.",
-  path: "/"
+    "ÇOMÜ Bilgisayar Mühendisliği 4. sınıf öğrencisi. InterKey kurucusu, Stellar Ambassador Türkiye, ÇOMÜ Havacılık Kulübü eski başkanı. Projeler, hackathonlar, ödüller ve sertifikalar.",
+  path: "/",
+  absoluteTitle: true
 });
 
 export default function Page() {

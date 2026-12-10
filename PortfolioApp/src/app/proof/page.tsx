@@ -5,7 +5,7 @@ import { createMetadata } from "@/lib/metadata";
 export const metadata: Metadata = createMetadata({
   locale: "tr",
   title: "Sertifikalar",
-  description: "Hasan Kaşıkcı sertifika ve katılım belgeleri.",
+  description: "Hasan Kaşıkcı'nın sertifikaları ve ÇOMÜ Havacılık Kulübü teşekkür belgeleri.",
   path: "/proof"
 });
 

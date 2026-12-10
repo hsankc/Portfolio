@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Calendar, User, Compass, Sparkles, AlertCircle } from "lucide-react";
+import { X, Calendar, User, Compass } from "lucide-react";
 import type { Locale, EventCard } from "@/types/content";
 import { dictionary } from "@/lib/i18n";
 import { eventCards, text } from "@/lib/content";
@@ -68,12 +68,7 @@ export function CardsPage({ locale }: CardsPageProps) {
         {/* Top Decorative Hanger Panel */}
         <div className="absolute inset-x-0 top-0 h-[400px] bg-gradient-to-b from-slate-900/5 via-transparent to-transparent dark:from-white/[0.02]" />
 
-        <PageHeader
-          locale={locale}
-          eyebrow={locale === "tr" ? "Hatıralar" : "Memories"}
-          title={copy.pages.cardsTitle}
-          lead={copy.pages.cardsLead}
-        />
+        <PageHeader title={copy.pages.cardsTitle} lead={copy.pages.cardsLead} />
 
         {/* Hanging Board/Cord Anchor Line */}
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -187,7 +182,7 @@ export function CardsPage({ locale }: CardsPageProps) {
                       </div>
 
                       {/* Card Content image */}
-                      <div className="relative mt-4 aspect-[2/3] w-full overflow-hidden rounded-lg bg-slate-100/50 dark:bg-slate-950/40">
+                      <div className={`relative mt-4 w-full overflow-hidden rounded-lg bg-slate-100/50 dark:bg-slate-950/40 ${card.orientation === "landscape" ? "aspect-[40/21]" : "aspect-[2/3]"}`}>
                         <Image
                           src={card.image}
                           alt={text(card.title, locale)}
@@ -210,15 +205,17 @@ export function CardsPage({ locale }: CardsPageProps) {
 
                       {/* Brief text label */}
                       <div className="mt-3 text-center">
-                        <span
-                          className="inline-block rounded-full px-2 py-0.5 text-[10px] font-bold tracking-wide uppercase"
-                          style={{
-                            backgroundColor: `${cordColors[card.accent]}15`,
-                            color: cordColors[card.accent]
-                          }}
-                        >
-                          {card.year}
-                        </span>
+                        {card.year ? (
+                          <span
+                            className="inline-block rounded-full px-2 py-0.5 text-[10px] font-bold tracking-wide uppercase"
+                            style={{
+                              backgroundColor: `${cordColors[card.accent]}15`,
+                              color: cordColors[card.accent]
+                            }}
+                          >
+                            {card.year}
+                          </span>
+                        ) : null}
                         <h3 className="mt-1 line-clamp-1 text-xs font-black text-slate-900 dark:text-white">
                           {text(card.title, locale)}
                         </h3>
@@ -275,7 +272,7 @@ export function CardsPage({ locale }: CardsPageProps) {
               <div className="grid gap-8 p-6 sm:p-10 md:grid-cols-[1.1fr_1.9fr]">
                 {/* Visual view area */}
                 <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-100 bg-slate-50/50 p-4 dark:border-white/5 dark:bg-white/[0.01]">
-                  <div className="relative aspect-[3/4] w-full max-w-[280px]">
+                  <div className={`relative w-full ${selectedCard.orientation === "landscape" ? "aspect-[40/21] max-w-[420px]" : "aspect-[3/4] max-w-[280px]"}`}>
                     <Image
                       src={selectedCard.image}
                       alt={text(selectedCard.title, locale)}
@@ -291,7 +288,7 @@ export function CardsPage({ locale }: CardsPageProps) {
                     className="mt-4 inline-flex items-center gap-2 text-xs font-black text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-cyan-200"
                   >
                     <Compass className="h-4 w-4" />
-                    {locale === "tr" ? "Orijinal Çekimi Gör" : "View Original Photo"}
+                    {locale === "tr" ? "Görseli yeni sekmede aç" : "Open image in a new tab"}
                   </a>
                 </div>
 
@@ -299,21 +296,6 @@ export function CardsPage({ locale }: CardsPageProps) {
                 <div className="relative flex flex-col justify-between pt-4">
                   <div>
                     {/* Header info */}
-                    <div className="flex items-center gap-3">
-                      <span
-                        className="rounded-full px-3 py-1 text-xs font-black uppercase tracking-wider"
-                        style={{
-                          backgroundColor: `${cordColors[selectedCard.accent]}15`,
-                          color: cordColors[selectedCard.accent]
-                        }}
-                      >
-                        {selectedCard.year}
-                      </span>
-                      <span className="flex items-center gap-1 text-xs font-bold text-slate-500 dark:text-slate-400">
-                        <Sparkles className="h-3.5 w-3.5" />
-                        {selectedCard.hanger === "double" ? "Double cord" : "Single strap"}
-                      </span>
-                    </div>
 
                     <h2 className="mt-4 text-3xl font-black leading-tight text-slate-950 dark:text-white sm:text-4xl">
                       {text(selectedCard.title, locale)}
@@ -334,7 +316,7 @@ export function CardsPage({ locale }: CardsPageProps) {
                       </div>
 
                       <div className="flex items-center gap-3 text-sm leading-6 text-slate-700 dark:text-slate-300">
-                        <Calendar className="h-5 w-5 shrink-0 text-slate-400" />
+                        <Compass className="h-5 w-5 shrink-0 text-slate-400" />
                         <div>
                           <span className="font-bold text-slate-500 dark:text-slate-500">
                             {locale === "tr" ? "Etkinlik: " : "Event: "}
@@ -342,29 +324,17 @@ export function CardsPage({ locale }: CardsPageProps) {
                           <span className="font-semibold">{text(selectedCard.event, locale)}</span>
                         </div>
                       </div>
-                    </div>
 
-                    {/* Descriptive card history context */}
-                    <div className="mt-8 rounded-2xl border border-slate-100 bg-slate-50/50 p-5 dark:border-white/5 dark:bg-white/[0.01]">
-                      <h4 className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                        {locale === "tr" ? "Etkinlik Bağlamı ve Kanıtı" : "Event Context & Proof Receipt"}
-                      </h4>
-                      <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
-                        {locale === "tr"
-                          ? `Bu yaka kartı Hasan Kaşıkcı'nın ${text(selectedCard.event, locale)} katılımının ve yürüttüğü aktif liderlik/yazılım çalışmalarının fiziksel birer hatırasıdır. Askı ipinden çıkarılarak özel stüdyo koşullarında dijitalleştirilmiştir.`
-                          : `This pass represents a physical receipt of Hasan Kaşıkcı's participation and contributions at ${text(selectedCard.event, locale)}. Organized, digitized directly from the physical storage collections without its cord holder.`}
-                      </p>
+                      {selectedCard.year ? (
+                        <div className="flex items-center gap-3 text-sm leading-6 text-slate-700 dark:text-slate-300">
+                          <Calendar className="h-5 w-5 shrink-0 text-slate-400" />
+                          <div>
+                            <span className="font-bold text-slate-500 dark:text-slate-500">{locale === "tr" ? "Yıl: " : "Year: "}</span>
+                            <span className="font-semibold">{selectedCard.year}</span>
+                          </div>
+                        </div>
+                      ) : null}
                     </div>
-                  </div>
-
-                  {/* Informative advice footer */}
-                  <div className="mt-8 flex items-center gap-3 rounded-xl bg-slate-100/50 p-3.5 text-xs text-slate-600 dark:bg-white/[0.02] dark:text-slate-400">
-                    <AlertCircle className="h-4.5 w-4.5 shrink-0 text-slate-400" />
-                    <p>
-                      {locale === "tr"
-                        ? "Kartlar listesi fiziksel arşiv dosyalarından eşleşen kimliklerle dinamik olarak beslenmektedir."
-                        : "Pass lists are dynamically populated from matched storage identities in the workspace."}
-                    </p>
                   </div>
                 </div>
               </div>
